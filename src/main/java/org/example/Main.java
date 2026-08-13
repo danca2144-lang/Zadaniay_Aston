@@ -1,17 +1,42 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import java.util.*;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+        StudentManager manager = new StudentManager();
+        manager.addStudent(new Student("Петров Петр", "А1", 1, Arrays.asList(4, 5, 3)));
+        manager.addStudent(new Student("Иванов Иван", "A1", 1, Arrays.asList(2, 3, 2)));
+        manager.addStudent(new Student("Сидоров Сидор", "А2", 2, Arrays.asList(4, 5, 5)));
+
+        System.out.println("До обработки:");
+        manager.printStudents(manager.getStudents(), 1);
+        manager.removeStudentsWihtLowAverage();
+        for (Student s : manager.getStudents()) {
+            s.transferToNextCourse();
+        }
+        System.out.println("\nПосле обработки (курс 2): ");
+        manager.printStudents(manager.getStudents(), 2);
+
+        ClassBook classBook = new ClassBook();
+        classBook.add("Иванов", "8 (999) 111-22-33");
+        classBook.add("Петров", "8 (999) 222-11-33");
+        classBook.add("Петров", "8 (999) 333-22-11");
+
+        System.out.println("Телефоны фамилии Иванов:");
+        for (String phone : classBook.get("Иванов")) {
+            System.out.println(phone);
+        }
+
+        System.out.println("Телефоны фамилии Петров:");
+        for (String phone : classBook.get("Петров")) {
+            System.out.println(phone);
+        }
+
+        System.out.println("Телефон несуществующей фамилии:");
+        for (String phone : classBook.get("Неизвестный")) {
+            System.out.println(phone);
         }
     }
 }
+
